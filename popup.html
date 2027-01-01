@@ -5,8 +5,15 @@
 </head>
 <body>
 <h1 class="extension-name">Desmos Text Input/Output</h1>
+<div id="context_bar" class="context-bar" data-kind="loading" aria-live="polite">
+    <span id="context_badge" class="context-badge">Checking</span>
+    <div class="context-body">
+        <div id="context_title" class="context-title">Checking current tab…</div>
+        <div id="context_detail" class="context-detail"></div>
+    </div>
+</div>
 <div id="editor"></div>
-<div id="feedback"></div>
+<div id="feedback" role="status"></div>
 <div id="stats-row">
     <span id="char_count">0 chars</span>
     <label id="file_label">📂 Load file<input type="file" id="file_input" accept=".json"></label>

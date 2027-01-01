@@ -16,12 +16,15 @@
 
 ---
 
-A browser extension for Chrome and Firefox that lets you export any Desmos graph as raw JSON and import it back - useful for backups, sharing, or building on top of someone else's work.
+A browser extension for Chrome and Firefox that lets you export any Desmos graph or notebook as raw JSON and import it back - useful for working across multiple browser tabs, sharing, or keeping local backups without logging in or saving online.
+
+*Note: Local JSON files may occasionally become outdated if Desmos updates its internal state/template format; items saved online in Desmos are updated automatically.*
 
 ## Features
 
-- **Export graphs** - Save any Desmos calculator state as JSON with one click, copied straight to clipboard
-- **Import graphs** - Paste JSON into the editor and load it directly into Desmos
+- **Smart export** - In a Notebook, export a selected graph cell, the graph open in fullscreen, highlighted notes or cells, or the whole notebook. On a calculator, export the whole graph.
+- **Smart import** - Import standalone graph JSON into the selected Notebook graph cell (or the fullscreen graph), paste Notebook selections at the cursor, or replace a whole notebook as a fallback
+- **Direct copy-paste** - Copy writes JSON plus Desmos Notebook's native clipboard format, so `Ctrl+V` works in a Notebook even without the extension. Exported graph JSON pastes as a new graph cell.
 - **Ace editor** - Syntax-highlighted, validated JSON editor built into the popup
 - **Dark mode** - Full dark theme support
 - **Keyboard shortcuts** - Faster workflow without reaching for the mouse
@@ -52,15 +55,106 @@ Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/des
 
 ## Usage
 
-1. Navigate to [desmos.com/calculator](https://www.desmos.com/calculator)
-2. Click the extension icon in your browser toolbar
+> Refresh any already-open Desmos tab once after installing or reloading the extension.
+> Supports **2D**, **3D**, **Geometry**, and **Notebook** · Shortcuts: **`Ctrl+E`** (Export) · **`Ctrl+I`** (Import) · **Copy** writes JSON + native Notebook `Ctrl+V` paste.
 
-**To export:**
-- Click **Export** - the graph's JSON is copied to your clipboard
+### 2D Calculator
 
-**To import:**
-- Paste JSON into the editor
-- Click **Import** - the graph loads into Desmos immediately
+Export any 2D graph and import it into a blank tab.
+
+<table>
+  <tr>
+    <th align="center" width="50%">Export &amp; Copy</th>
+    <th align="center" width="50%">Import (Blank Tab)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/gifs/demo-calc-2d-export.gif" alt="Export 2D graph" /></td>
+    <td align="center"><img src="docs/gifs/demo-calc-2d-import.gif" alt="Import 2D graph" /></td>
+  </tr>
+</table>
+
+### 3D Calculator
+
+Export any 3D graph and import it into a blank 3D tab.
+
+<table>
+  <tr>
+    <th align="center" width="50%">Export &amp; Copy</th>
+    <th align="center" width="50%">Import (Blank 3D Tab)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/gifs/demo-calc-3d-export.gif" alt="Export 3D graph" /></td>
+    <td align="center"><img src="docs/gifs/demo-calc-3d-import.gif" alt="Import 3D graph" /></td>
+  </tr>
+</table>
+
+### Notebook Pipeline
+
+Export 2D & 3D graphs into Notebook cells, then export and clone the whole Notebook.
+
+<table>
+  <tr>
+    <th align="center" width="50%">1a. Export 2D Graph</th>
+    <th align="center" width="50%">1b. Export 3D Graph</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/gifs/demo-nb-src-2d.gif" alt="Export 2D graph" /></td>
+    <td align="center"><img src="docs/gifs/demo-nb-src-3d.gif" alt="Export 3D graph" /></td>
+  </tr>
+  <tr>
+    <th align="center" width="50%">2. Main Notebook (Import Cells → Export)</th>
+    <th align="center" width="50%">3. Blank Notebook (Import Whole)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/gifs/demo-nb-main.gif" alt="Import into Notebook cells and export whole notebook" /></td>
+    <td align="center"><img src="docs/gifs/demo-nb-dest.gif" alt="Import whole notebook into blank tab" /></td>
+  </tr>
+</table>
+
+### Selective Notebook: Single-Click Select
+
+Click any graph cell to export standalone JSON — import with nothing selected to insert a new cell, or select a cell to replace it in place.
+
+<table>
+  <tr>
+    <th align="center" width="50%">Single-Click &amp; Export</th>
+    <th align="center" width="50%">Insert Unselected / Replace Selected</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/gifs/demo-nb-click-export.gif" alt="Single-click graph cell export" /></td>
+    <td align="center"><img src="docs/gifs/demo-nb-click-import.gif" alt="Insert unselected graph cell and replace selected cell" /></td>
+  </tr>
+</table>
+
+### Selective Notebook: Drag-Highlight (One-by-One)
+
+Drag-highlight individual columns one by one; each import stacks cleanly underneath.
+
+<table>
+  <tr>
+    <th align="center" width="50%">Drag-Highlight Left, then Right Column</th>
+    <th align="center" width="50%">Import Stacked Underneath</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/gifs/demo-nb-sel-1by1-export.gif" alt="Export left then right column" /></td>
+    <td align="center"><img src="docs/gifs/demo-nb-sel-1by1-import.gif" alt="Import columns stacked underneath" /></td>
+  </tr>
+</table>
+
+### Selective Notebook: Drag-Highlight (Both Columns)
+
+Drag-highlight both columns together to preserve the side-by-side layout on import.
+
+<table>
+  <tr>
+    <th align="center" width="50%">Drag-Highlight Both &amp; Export</th>
+    <th align="center" width="50%">Import Side-by-Side</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/gifs/demo-nb-sel-both-export.gif" alt="Export both columns" /></td>
+    <td align="center"><img src="docs/gifs/demo-nb-sel-both-import.gif" alt="Import both columns side-by-side" /></td>
+  </tr>
+</table>
 
 ---
 

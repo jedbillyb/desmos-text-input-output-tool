@@ -14,7 +14,7 @@
       "js": [ "webextension-polyfill.js", "content.bundle.js" ],
       "matches": [ "https://www.desmos.com/*" ]
    } ],
-   "description": "Import/Export Desmos graphs as text (json).",
+   "description": "Import/Export Desmos graphs and notebooks as text (json).",
    "icons": {
       "128": "icons/icon128.png",
       "16": "icons/icon16.png",
@@ -25,7 +25,7 @@
    "manifest_version": 3,
    "name": "Desmos Text Input/Output Tool",
    "permissions": ["tabs"],
-   "version": "1.2.1",
+   "version": "1.3.0",
    "web_accessible_resources": [ {
     "matches": [ "https://www.desmos.com/*" ],
     "resources": [ "injected.js" ]
